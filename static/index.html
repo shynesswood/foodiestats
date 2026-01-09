@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食刻 FoodieStats - 综合损益录入</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+        .module-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+        .input-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+        .input-label.required::after {
+            content: " *";
+            color: #ef4444;
+        }
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .form-input.required-field {
+            background-color: #fef3c7;
+            border-color: #fbbf24;
+            font-weight: 600;
+        }
+        .metric-box {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .metric-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+        .submit-button:active {
+            background: #1e40af;
+        }
+    </style>
+    <script src="/static/js/calculator.js" defer></script>
+</head>
+<body>
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- 头部 -->
+        <div class="bg-white border border-gray-200 rounded-lg p-6 mb-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">每日餐饮经营综合损益表</h1>
+                    <p class="text-sm text-gray-500">记录每日经营数据，掌握经营状况</p>
+                </div>
+                <a href="/history" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition text-sm font-medium">
+                    查看历史记录
+                </a>
+            </div>
+        </div>
+
+        <form id="profitForm">
+            <!-- 一、基础信息 -->
+            <div class="module-card">
+                <h2 class="section-title">一、基础信息</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="input-label required">日期</label>
+                        <input type="date" name="date" required class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label required">今日总营业额 (A)</label>
+                        <input type="number" name="revenue" step="0.01" required placeholder="请输入营业额" class="form-input required-field">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 二、变动成本 -->
+            <div class="module-card">
+                <h2 class="section-title">二、变动成本 (食材与物料)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="input-label">肉类采购/消耗</label>
+                        <input type="number" name="meat_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">蔬菜/干货采购/消耗</label>
+                        <input type="number" name="veg_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">调料/油/米面/燃油</label>
+                        <input type="number" name="other_material_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="input-label required">今日变动成本总计 (B)</label>
+                    <input type="number" name="variable_cost" step="0.01" required placeholder="请输入变动成本总计" class="form-input required-field">
+                </div>
+            </div>
+
+            <!-- 三、固定开支 -->
+            <div class="module-card">
+                <h2 class="section-title">三、固定开支</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="input-label">今日人工工资分摊</label>
+                        <input type="number" name="labor_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">今日房租分摊</label>
+                        <input type="number" name="rent_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">今日水电物业分摊</label>
+                        <input type="number" name="utility_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">其他固定支出</label>
+                        <input type="number" name="other_fixed_cost" step="0.01" placeholder="0.00" class="form-input">
+                    </div>
+                </div>
+                <div>
+                    <label class="input-label required">今日固定开支总计 (C)</label>
+                    <input type="number" name="fixed_cost" step="0.01" required placeholder="请输入固定开支总计" class="form-input required-field">
+                </div>
+            </div>
+
+            <!-- 四、核心经营指标分析 -->
+            <div class="module-card">
+                <h2 class="section-title">四、核心经营指标分析</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="metric-box">
+                        <div class="metric-label">当日毛利率 [(A - B) ÷ A] × 100%</div>
+                        <div id="display-margin" class="metric-value">-- %</div>
+                        <div class="mt-3 p-2 bg-red-50 border border-red-200 rounded text-xs text-red-700">
+                            <strong>餐饮基准线：</strong>55%以上为优，低于50%必须排查食材损耗
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-label">今日净盈亏 (A - B - C)</div>
+                        <div id="display-profit" class="metric-value">-- 元</div>
+                        <div class="mt-3 p-2 bg-red-50 border border-red-200 rounded text-xs text-red-700">
+                            <strong>说明：</strong>结果为正代表盈利，结果为负代表今日亏损
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 五、损耗专项排查 -->
+            <div class="module-card border-l-4 border-l-red-500">
+                <h2 class="section-title text-red-600">五、损耗专项排查 (重点)</h2>
+                <div class="mb-4">
+                    <label class="input-label required">今日剩菜折合成本 (D)</label>
+                    <input type="number" name="waste_cost" step="0.01" required placeholder="请输入损耗成本" class="form-input required-field">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="input-label">严重剩余品类</label>
+                        <input type="text" name="waste_items" placeholder="如：红烧肉、凉拌面" class="form-input">
+                    </div>
+                    <div>
+                        <label class="input-label">剩菜原因</label>
+                        <select name="waste_reason" class="form-input">
+                            <option value="">-- 请选择 --</option>
+                            <option value="备货预估过多">备货预估过多 (客流没达到预期)</option>
+                            <option value="菜品口味问题">菜品口味问题 (客人点多但没吃完)</option>
+                            <option value="制作失误">制作失误 (做错单或炒焦等)</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="input-label">改进动作</label>
+                    <select name="improvement" class="form-input">
+                        <option value="维持现状">维持现状</option>
+                        <option value="减少采购量">减少采购量</option>
+                        <option value="减量预制">减量预制</option>
+                        <option value="晚间促销">晚间促销</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 六、备注 -->
+            <div class="module-card">
+                <h2 class="section-title">六、备注</h2>
+                <div>
+                    <label class="input-label">其他说明</label>
+                    <textarea name="note" placeholder="如：大雨、附近展会、冰箱维修等..." class="form-input" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- 提交按钮 -->
+            <button type="submit" class="submit-button">
+                提交每日核算表
+            </button>
+        </form>
+    </div>
+</body>
+</html>

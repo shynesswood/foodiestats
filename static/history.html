@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>历史记录 - 食刻 FoodieStats</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .stat-card { @apply bg-white p-4 rounded-lg shadow-sm border border-gray-200; }
+        .report-card { @apply bg-white p-5 rounded-lg shadow-sm border border-gray-200 mb-4 hover:shadow-md transition-shadow; }
+        .badge { @apply px-2 py-1 rounded text-xs font-medium; }
+    </style>
+    <script src="/static/js/history.js" defer></script>
+</head>
+<body class="bg-gray-100 pb-10">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <!-- 头部导航 -->
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">历史记录查看</h1>
+            <div class="flex gap-3">
+                <a href="/" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                    录入新数据
+                </a>
+                <button id="refreshBtn" class="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                    刷新
+                </button>
+            </div>
+        </div>
+
+        <!-- 统计概览 -->
+        <div id="statsSection" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="stat-card">
+                <p class="text-sm text-gray-500 mb-1">总记录数</p>
+                <p id="totalCount" class="text-2xl font-bold text-gray-800">--</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-sm text-gray-500 mb-1">总营业额</p>
+                <p id="totalRevenue" class="text-2xl font-bold text-green-600">-- 元</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-sm text-gray-500 mb-1">平均毛利率</p>
+                <p id="avgMargin" class="text-2xl font-bold text-blue-600">-- %</p>
+            </div>
+            <div class="stat-card">
+                <p class="text-sm text-gray-500 mb-1">总净盈亏</p>
+                <p id="totalProfit" class="text-2xl font-bold text-purple-600">-- 元</p>
+            </div>
+        </div>
+
+        <!-- 筛选和排序 -->
+        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">日期范围</label>
+                    <div class="flex gap-2">
+                        <input type="date" id="startDate" class="border border-gray-300 rounded px-3 py-2 flex-1">
+                        <span class="self-center text-gray-400">至</span>
+                        <input type="date" id="endDate" class="border border-gray-300 rounded px-3 py-2 flex-1">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-2">排序方式</label>
+                    <select id="sortBy" class="border border-gray-300 rounded px-3 py-2 w-full">
+                        <option value="date_desc">日期降序（最新）</option>
+                        <option value="date_asc">日期升序（最早）</option>
+                        <option value="revenue_desc">营业额降序</option>
+                        <option value="revenue_asc">营业额升序</option>
+                        <option value="margin_desc">毛利率降序</option>
+                        <option value="margin_asc">毛利率升序</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button id="filterBtn" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition w-full">
+                        应用筛选
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 记录列表 -->
+        <div id="reportsList" class="space-y-4">
+            <div class="text-center py-8 text-gray-500">
+                <p>加载中...</p>
+            </div>
+        </div>
+
+        <!-- 空状态 -->
+        <div id="emptyState" class="hidden text-center py-12">
+            <p class="text-gray-500 text-lg mb-4">暂无历史记录</p>
+            <a href="/" class="text-blue-600 hover:underline">去录入第一条数据</a>
+        </div>
+    </div>
+</body>
+</html>
+
